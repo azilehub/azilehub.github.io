@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Home",
+    "url": "/"
+  },
+  {
+    "title": "Learning Paths",
+    "url": "/tutorials/"
+  },
+  {
+    "title": "Enterprise",
+    "url": "/enterprise/"
+  },
+  {
+    "title": "Projects",
+    "url": "/projects/"
+  },
+  {
+    "title": "NCA-AIIO Quiz",
+    "url": "/nca-aiio-quiz/"
+  },
+  {
+    "title": "About",
+    "url": "/about/"
+  }
+]

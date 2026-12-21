@@ -1,0 +1,88 @@
+---
+layout: layouts/base.njk
+title: Capstone Projects
+description: Industry-grade DevOps, MLOps, HPC, and AI/GPU capstone architectures from Enterprise Azilehub Academy.
+permalink: /projects/index.html
+---
+<section class="hero-bg text-slate-200 py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">INDUSTRY-GRADE CAPSTONES</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">Production-Ready Engineering Projects</h1>
+    <p class="text-slate-300 text-lg max-w-2xl m-0">Move beyond toy examples. Each capstone combines infrastructure provisioning, workload orchestration, and real-time observability.</p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="grid md:grid-cols-2 gap-7">
+    <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-md uppercase">CAPSTONE 01 · AI INFRASTRUCTURE</span>
+        <span class="text-xs text-slate-500 font-semibold">vLLM · Prometheus</span>
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">High-Throughput LLM Serving Stack</h2>
+      <p class="text-slate-600 text-base leading-relaxed mb-5">Deploy an OpenAI-compatible LLM inference endpoint using vLLM on NVIDIA GPUs, instrumented with DCGM Exporter, Prometheus scraping, and Grafana latency dashboards.</p>
+      <div class="bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-xs mb-5 overflow-x-auto">
+        <div class="text-slate-400 mb-1"># Launch &amp; verify serving endpoint</div>
+        <div>vllm serve "$MODEL_PATH" --host 0.0.0.0 --port 8000</div>
+        <div class="text-sky-400">curl http://localhost:8000/v1/models</div>
+      </div>
+      <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+        <a href="/tutorials/ai-gpu/" class="text-sky-600 font-semibold text-base no-underline">Explore AI &amp; GPU →</a>
+        <a href="/tutorials/monitoring/" class="text-sky-600 font-semibold text-base no-underline">Observability →</a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-bold text-teal-700 bg-teal-100 px-2.5 py-1 rounded-md uppercase">CAPSTONE 02 · MLOPS</span>
+        <span class="text-xs text-slate-500 font-semibold">MLflow · CI/CD</span>
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">End-to-End MLflow Lifecycle Platform</h2>
+      <p class="text-slate-600 text-base leading-relaxed mb-5">Build a reproducible machine learning pipeline with experiment tracking, dataset versioning, automated evaluation gates, and alias-based model registry promotion.</p>
+      <div class="bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-xs mb-5 overflow-x-auto">
+        <div class="text-slate-400 mb-1"># Log parameters &amp; register candidate</div>
+        <div>with mlflow.start_run():</div>
+        <div class="pl-4 text-teal-300">mlflow.log_metric("val_accuracy", 0.94)</div>
+      </div>
+      <div class="mt-auto pt-2">
+        <a href="/tutorials/mlops/" class="text-sky-600 font-semibold text-base no-underline">Explore MLOps Tutorials →</a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-md uppercase">CAPSTONE 03 · CLOUD-NATIVE</span>
+        <span class="text-xs text-slate-500 font-semibold">Kubernetes · Terraform</span>
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">Multi-Node Kubernetes &amp; IaC Platform</h2>
+      <p class="text-slate-600 text-base leading-relaxed mb-5">Provision isolated dev/test/prod environments using reusable Terraform modules, deploy containerized workloads with rolling updates, and enforce network &amp; resource policies.</p>
+      <div class="bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-xs mb-5 overflow-x-auto">
+        <div class="text-slate-400 mb-1"># Validate IaC &amp; rollout health</div>
+        <div>terraform fmt -check &amp;&amp; terraform plan</div>
+        <div class="text-indigo-300">kubectl rollout status deployment/web-demo</div>
+      </div>
+      <div class="mt-auto flex flex-wrap items-center gap-4 pt-2">
+        <a href="/tutorials/devops/" class="text-sky-600 font-semibold text-base no-underline">DevOps →</a>
+        <a href="/tutorials/kubernetes/" class="text-sky-600 font-semibold text-base no-underline">Kubernetes →</a>
+        <a href="/tutorials/iac/" class="text-sky-600 font-semibold text-base no-underline">IaC →</a>
+      </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded-md uppercase">CAPSTONE 04 · HPC CLUSTERS</span>
+        <span class="text-xs text-slate-500 font-semibold">Slurm · PBS Pro</span>
+      </div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-2">Enterprise Slurm &amp; PBS Pro Cluster</h2>
+      <p class="text-slate-600 text-base leading-relaxed mb-5">Automate a multi-node Rocky Linux 9 HPC cluster with Ansible, MUNGE authentication, MariaDB accounting, NVIDIA GPU GRES scheduling, and scheduler throughput benchmarking.</p>
+      <div class="bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-xs mb-5 overflow-x-auto">
+        <div class="text-slate-400 mb-1"># Submit GPU job &amp; inspect accounting</div>
+        <div>sbatch --partition=gpu --gres=gpu:1 gpu-test.sh</div>
+        <div class="text-amber-300">sacct -X --format=JobID,State,Elapsed,AllocCPUS</div>
+      </div>
+      <div class="mt-auto pt-2">
+        <a href="/tutorials/hpc/" class="text-sky-600 font-semibold text-base no-underline">Explore HPC Tutorials →</a>
+      </div>
+    </div>
+  </div>
+</section>

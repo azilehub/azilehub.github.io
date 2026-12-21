@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA NCA-AIIO Practice Quiz | Azilehub Academy</title>
+  <link rel="icon" href="/assets/images/azilehub-logo-384.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"EB Garamond"', 'Georgia', 'serif'],
+            sans: ['"EB Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: { 950: '#070d19', 900: '#0b1220', 800: '#132038' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body, h1, h2, h3, h4, button, input, select, span, p, a, li { font-family: "EB Garamond", Georgia, serif; }
+    html { font-size: 16.2px; }
+    body { font-size: 1.1rem; color: #334155; background: #ffffff; }
+    header nav a { font-size: 1.02rem !important; }
+    @media (max-width: 1180px) { html { font-size: 15.5px; } }
+    @media (max-width: 640px) { html { font-size: 15px; } }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.2), transparent 44%),
+        radial-gradient(circle at 14% 84%, rgba(79, 70, 229, 0.24), transparent 46%),
+        linear-gradient(180deg, #0b1220 0%, #070d19 100%);
+    }
+    .text-gradient {
+      background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gradient { background: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%); }
+    .glass-header { background: rgba(11, 18, 32, 0.94); backdrop-filter: blur(14px); }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Sticky Glassmorphic Enterprise Header -->
+  <header class="glass-header sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] gap-4">
+        <a href="/" class="flex items-center gap-3 text-left group no-underline shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+            <img src="/assets/images/azilehub-logo-384.png" alt="Azilehub Academy" class="w-full h-full object-contain" />
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="font-bold text-white text-[1.15rem] tracking-tight group-hover:text-sky-300 transition-colors whitespace-nowrap">Azilehub Academy</span>
+            <span class="text-[0.72rem] font-semibold tracking-widest text-sky-400 uppercase whitespace-nowrap">ENTERPRISE AI</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 flex-nowrap" aria-label="Primary">
+          <a href="/" class="text-[1.02rem] font-medium text-slate-300 hover:text-white transition-colors no-underline whitespace-nowrap">Home</a>
+          <a href="/tutorials/" class="text-[1.02rem] font-medium text-slate-300 hover:text-white transition-colors no-underline whitespace-nowrap">Learning Paths</a>
+          <a href="/enterprise/" class="text-[1.02rem] font-medium text-slate-300 hover:text-white transition-colors no-underline whitespace-nowrap">Enterprise</a>
+          <a href="/projects/" class="text-[1.02rem] font-medium text-slate-300 hover:text-white transition-colors no-underline whitespace-nowrap">Projects</a>
+          <a href="/nca-aiio-quiz/" class="text-[1.02rem] font-semibold text-white transition-colors no-underline whitespace-nowrap" aria-current="page">NCA-AIIO Quiz</a>
+          <a href="/about/" class="text-[1.02rem] font-medium text-slate-300 hover:text-white transition-colors no-underline whitespace-nowrap">About</a>
+          <a href="/about/#contact" class="btn-gradient text-white text-[0.98rem] font-semibold px-4 py-2 rounded-lg shadow-lg shadow-sky-500/20 hover:opacity-95 transition-all no-underline whitespace-nowrap shrink-0">Partner With Us</a>
+        </nav>
+
+        <button type="button" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+      <a href="/" class="block px-3 py-2.5 rounded-lg text-base text-slate-300 hover:bg-white/5 hover:text-white no-underline">Home</a>
+      <a href="/tutorials/" class="block px-3 py-2.5 rounded-lg text-base text-slate-300 hover:bg-white/5 hover:text-white no-underline">Learning Paths</a>
+      <a href="/enterprise/" class="block px-3 py-2.5 rounded-lg text-base text-slate-300 hover:bg-white/5 hover:text-white no-underline">Enterprise</a>
+      <a href="/projects/" class="block px-3 py-2.5 rounded-lg text-base text-slate-300 hover:bg-white/5 hover:text-white no-underline">Projects</a>
+      <a href="/nca-aiio-quiz/" class="block px-3 py-2.5 rounded-lg text-base bg-white/10 text-white font-semibold no-underline">NCA-AIIO Quiz</a>
+      <a href="/about/" class="block px-3 py-2.5 rounded-lg text-base text-slate-300 hover:bg-white/5 hover:text-white no-underline">About</a>
+      <div class="pt-2"><a href="/about/#contact" class="btn-gradient block text-center w-full text-white text-base font-semibold px-4 py-2.5 rounded-lg no-underline">Partner With Us</a></div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Banner -->
+    <section class="hero-bg text-slate-200 py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">CERTIFICATION PRACTICE ENGINE</span>
+          <h1 id="quizTitle" class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-0">NVIDIA NCA-AIIO Practice Quiz</h1>
+        </div>
+        <button id="toggleViewBtn" type="button" class="self-start sm:self-auto bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors cursor-pointer">
+          ☰ Study / Text View
+        </button>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Quiz Set Selector -->
+      <div class="mb-6">
+        <select id="quizSelect" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"></select>
+      </div>
+
+      <!-- Interactive View -->
+      <div id="interactiveView">
+        <div class="flex items-end gap-4 mb-8">
+          <div id="segments" class="flex flex-1 gap-1.5 items-end"></div>
+          <div id="counter" class="font-mono text-sm font-semibold text-slate-500 whitespace-nowrap"></div>
+        </div>
+
+        <div id="quizBody" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div id="questionText" class="text-xl font-bold text-slate-900 leading-snug mb-6">Loading questions...</div>
+          <div id="optionsContainer" class="space-y-3"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mt-8 pt-6 border-t border-slate-100">
+            <div class="flex-1">
+              <button id="hintToggle" type="button" class="text-base font-semibold text-sky-700 hover:text-sky-800 cursor-pointer bg-transparent border-0 p-0">Show hint ⌄</button>
+              <p id="hintText" class="hidden mt-2 text-base text-slate-600 bg-sky-50 border border-sky-100 rounded-lg p-3"></p>
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-auto">
+              <button id="prevBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-base font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">Back</button>
+              <button id="nextBtn" type="button" class="btn-gradient px-6 py-2.5 rounded-xl text-white text-base font-semibold shadow-md shadow-sky-500/20 hover:opacity-95 transition-all cursor-pointer">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="summaryView" class="hidden bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center shadow-sm">
+          <span class="text-xs font-bold tracking-widest text-sky-600 uppercase">ASSESSMENT COMPLETE</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Your NCA-AIIO Readiness Score</h2>
+          <div id="scoreDisplay" class="text-5xl font-extrabold text-gradient my-5"></div>
+          <p id="scoreSubtext" class="text-slate-600 max-w-md mx-auto mb-7 text-base"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <button id="restartBtn" type="button" class="btn-gradient text-white font-semibold px-6 py-3 rounded-xl shadow-md cursor-pointer">Restart Assessment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study / Text View -->
+      <div id="textView" class="hidden space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- 4-Column Dark Navy Enterprise Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-white/10 pt-14 pb-8 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center overflow-hidden">
+              <img src="/assets/images/azilehub-logo-384.png" alt="Azilehub Academy" class="w-full h-full object-contain" />
+            </div>
+            <strong class="text-white text-lg">Azilehub Academy</strong>
+          </div>
+          <p class="text-[0.98rem] leading-relaxed max-w-xs text-slate-400">
+            Turning academic foundations into enterprise AI operations with hands-on learning pathways in DevOps, MLOps, Kubernetes, HPC, and GPU infrastructure.
+          </p>
+        </div>
+        <div class="lg:col-span-3">
+          <h4 class="text-white text-base font-semibold mb-4">Learning Paths</h4>
+          <ul class="space-y-2 text-[0.95rem] list-none p-0 m-0">
+            <li><a href="/tutorials/ai-gpu/" class="text-slate-400 hover:text-sky-400 no-underline">AI &amp; GPU Infrastructure</a></li>
+            <li><a href="/tutorials/mlops/" class="text-slate-400 hover:text-sky-400 no-underline">MLOps &amp; MLflow</a></li>
+            <li><a href="/tutorials/hpc/" class="text-slate-400 hover:text-sky-400 no-underline">HPC (Slurm &amp; PBS Pro)</a></li>
+            <li><a href="/tutorials/kubernetes/" class="text-slate-400 hover:text-sky-400 no-underline">Kubernetes &amp; IaC</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <h4 class="text-white text-base font-semibold mb-4">Enterprise &amp; Campus</h4>
+          <ul class="space-y-2 text-[0.95rem] list-none p-0 m-0">
+            <li><a href="/enterprise/" class="text-slate-400 hover:text-sky-400 no-underline">University Partnerships</a></li>
+            <li><a href="/enterprise/#corporate" class="text-slate-400 hover:text-sky-400 no-underline">Corporate AI Upskilling</a></li>
+            <li><a href="/projects/" class="text-slate-400 hover:text-sky-400 no-underline">Industry Capstones</a></li>
+            <li><a href="/nca-aiio-quiz/" class="text-slate-400 hover:text-sky-400 no-underline">NCA-AIIO Assessment</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h4 class="text-white text-base font-semibold mb-4">Organization</h4>
+          <ul class="space-y-2 text-[0.95rem] list-none p-0 m-0">
+            <li><a href="/about/" class="text-slate-400 hover:text-sky-400 no-underline">About Mission</a></li>
+            <li><a href="/about/#contact" class="text-slate-400 hover:text-sky-400 no-underline">Partner With Us</a></li>
+            <li><a href="/tutorials/" class="text-slate-400 hover:text-sky-400 no-underline">All 17+ Tracks</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+        <p class="m-0">© 2026 Enterprise Azilehub Academy. All rights reserved.</p>
+        <p class="m-0 tracking-wider">Learn · Build · Operate · Scale with AI</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const labels = ["A", "B", "C", "D"];
+    let allSets = [];
+    let questions = [];
+    let current = 0;
+    let states = [];
+    let isTextView = false;
+
+    const quizSelect = document.getElementById("quizSelect");
+    const quizTitle = document.getElementById("quizTitle");
+    const segmentsEl = document.getElementById("segments");
+    const counterEl = document.getElementById("counter");
+    const questionEl = document.getElementById("questionText");
+    const optionsEl = document.getElementById("optionsContainer");
+    const hintToggle = document.getElementById("hintToggle");
+    const hintText = document.getElementById("hintText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizBody = document.getElementById("quizBody");
+    const summaryView = document.getElementById("summaryView");
+
+    fetch("./questions.json")
+      .then(r => r.json())
+      .then(data => {
+        allSets = data;
+        const allCombined = data.flatMap(s => s.questions);
+        quizSelect.innerHTML =
+          data.map((s, i) => `<option value="${i}">${s.title} (${s.questions.length} Qs)</option>`).join("") +
+          `<option value="all">All Quizzes Combined (${allCombined.length} Qs)</option>`;
+        loadSet(0);
+      });
+
+    function loadSet(val) {
+      if (val === "all") {
+        quizTitle.textContent = "NVIDIA NCA-AIIO — All Quizzes Combined";
+        questions = allSets.flatMap(s => s.questions);
+      } else {
+        const set = allSets[Number(val)];
+        quizTitle.textContent = set.title;
+        questions = set.questions;
+      }
+      current = 0;
+      states = questions.map(() => ({ solved: false, hadWrong: false, tried: new Set() }));
+      if (isTextView) renderTextView();
+      renderQuestion();
+    }
+
+    quizSelect.onchange = () => loadSet(quizSelect.value);
+
+    function renderQuestion() {
+      quizBody.classList.remove("hidden");
+      summaryView.classList.add("hidden");
+      const item = questions[current];
+      const st = states[current];
+
+      counterEl.textContent = `${current + 1} / ${questions.length}`;
+      questionEl.textContent = `${current + 1}. ${item.q}`;
+
+      const showIcons = questions.length <= 30;
+      segmentsEl.innerHTML = "";
+      questions.forEach((_, i) => {
+        const s = states[i];
+        const wrap = document.createElement("div");
+        wrap.className = "flex-1 flex flex-col items-center cursor-pointer min-w-[4px]";
+        wrap.title = `Question ${i + 1}`;
+        wrap.onclick = () => { current = i; renderQuestion(); };
+
+        let icon = showIcons ? '<div class="h-4 text-[0.7rem] font-bold mb-1"></div>' : '';
+        let barColor = 'bg-slate-200';
+        if (i === current) barColor = 'bg-sky-500';
+        if (s.solved && !s.hadWrong) {
+          if (showIcons) icon = '<div class="h-4 text-[0.7rem] font-bold mb-1 text-emerald-600">✓</div>';
+          if (i !== current) barColor = 'bg-emerald-500';
+        } else if (s.hadWrong) {
+          if (showIcons) icon = `<div class="h-4 text-[0.7rem] font-bold mb-1 ${s.solved ? 'text-emerald-600' : 'text-rose-600'}">${s.solved ? '✓' : '✕'}</div>`;
+          if (i !== current) barColor = s.solved ? 'bg-emerald-500' : 'bg-rose-500';
+        }
+        wrap.innerHTML = `${icon}<div class="w-full h-1.5 rounded-full ${barColor} transition-colors"></div>`;
+        segmentsEl.appendChild(wrap);
+      });
+
+      optionsEl.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const isCorrect = idx === item.correctIndex;
+        const tried = st.tried.has(idx);
+        const btn = document.createElement("div");
+        let classes = "rounded-xl p-4 border text-left transition-all ";
+        if (tried && isCorrect) classes += "bg-emerald-50 border-emerald-400 text-emerald-950";
+        else if (tried && !isCorrect) classes += "bg-rose-50 border-rose-300 text-rose-950";
+        else if (st.solved) classes += "bg-slate-50 border-slate-200 opacity-60 cursor-default";
+        else classes += "bg-slate-50 hover:bg-sky-50/70 border-slate-200 hover:border-sky-300 cursor-pointer";
+
+        btn.className = classes;
+        btn.innerHTML = `
+          <div class="flex gap-3 text-base font-medium">
+            <span class="font-mono font-bold ${tried && isCorrect ? 'text-emerald-700' : tried ? 'text-rose-600' : 'text-sky-600'}">${labels[idx]}.</span>
+            <span>${optText}</span>
+          </div>
+          ${tried ? `<div class="mt-2 ml-7 text-sm ${isCorrect ? 'text-emerald-800' : 'text-rose-700'}">${isCorrect ? item.explanation : 'Incorrect. Try another option.'}</div>` : ''}
+        `;
+
+        if (!tried && !st.solved) {
+          btn.onclick = () => {
+            st.tried.add(idx);
+            if (isCorrect) st.solved = true;
+            else st.hadWrong = true;
+            renderQuestion();
+          };
+        }
+        optionsEl.appendChild(btn);
+      });
+
+      hintText.textContent = item.hint;
+      hintText.classList.add("hidden");
+      hintToggle.textContent = "Show hint ⌄";
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === questions.length - 1 ? "Finish" : "Next";
+    }
+
+    function renderTextView() {
+      document.getElementById("textView").innerHTML = questions.map((item, i) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <div class="font-bold text-slate-900 mb-2">${i + 1}. ${item.q}</div>
+          <div class="text-base font-semibold text-emerald-700 mb-1">Answer: ${labels[item.correctIndex]}) ${item.options[item.correctIndex]}</div>
+          <p class="text-base text-slate-600 m-0">${item.explanation}</p>
+        </div>
+      `).join("");
+    }
+
+    hintToggle.onclick = () => {
+      const isHidden = hintText.classList.toggle("hidden");
+      hintToggle.textContent = isHidden ? "Show hint ⌄" : "Hide hint ⌃";
+    };
+
+    prevBtn.onclick = () => { if (current > 0) { current--; renderQuestion(); } };
+    nextBtn.onclick = () => {
+      if (current < questions.length - 1) { current++; renderQuestion(); }
+      else {
+        quizBody.classList.add("hidden");
+        summaryView.classList.remove("hidden");
+        const firstTry = states.filter(s => s.solved && !s.hadWrong).length;
+        const pct = Math.round((firstTry / questions.length) * 100);
+        document.getElementById("scoreDisplay").textContent = `${firstTry} / ${questions.length} (${pct}%)`;
+        document.getElementById("scoreSubtext").textContent = pct >= 70
+          ? "Strong first-try score! You are well-prepared for core NVIDIA NCA-AIIO infrastructure domains."
+          : "Review missed concepts using the segmented progress bar or Study View to strengthen your readiness.";
+      }
+    };
+
+    document.getElementById("restartBtn").onclick = () => loadSet(quizSelect.value);
+
+    document.getElementById("toggleViewBtn").onclick = () => {
+      isTextView = !isTextView;
+      document.getElementById("interactiveView").classList.toggle("hidden", isTextView);
+      document.getElementById("textView").classList.toggle("hidden", !isTextView);
+      document.getElementById("toggleViewBtn").textContent = isTextView ? "Interactive Quiz" : "☰ Study / Text View";
+      if (isTextView) renderTextView();
+    };
+  </script>
+</body>
+</html>

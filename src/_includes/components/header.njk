@@ -1,0 +1,43 @@
+<header class="glass-header sticky top-0 z-50 border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px] gap-4">
+      <!-- Brand -->
+      <a href="/" class="flex items-center gap-3 text-left group focus:outline-none no-underline hover:no-underline shrink-0" aria-label="Azilehub Academy home">
+        <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+          <img src="/assets/images/azilehub-logo-384.png" alt="Azilehub Academy" class="w-full h-full object-contain" width="44" height="44">
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-display font-bold text-white text-[1.15rem] tracking-tight group-hover:text-sky-300 transition-colors whitespace-nowrap">Azilehub Academy</span>
+          <span class="text-[0.72rem] font-semibold tracking-widest text-sky-400 uppercase whitespace-nowrap">ENTERPRISE AI</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav (Single Line) -->
+      <nav class="hidden lg:flex items-center gap-6 flex-nowrap" aria-label="Primary">
+        {% for item in navigation %}
+        <a href="{{ item.url }}" class="text-[1.02rem] font-medium whitespace-nowrap transition-colors no-underline hover:no-underline {% if page.url == item.url %}text-white font-semibold{% else %}text-slate-300 hover:text-white{% endif %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+        <a href="/about/#contact" class="btn-gradient text-white text-[0.98rem] font-semibold px-4 py-2 rounded-lg shadow-lg shadow-sky-500/20 hover:opacity-95 transition-all whitespace-nowrap no-underline hover:no-underline shrink-0">
+          Partner With Us
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileMenu" class="hidden lg:hidden bg-navy-900 border-b border-white/10 px-4 pt-2 pb-5 space-y-1">
+    {% for item in navigation %}
+    <a href="{{ item.url }}" class="block w-full text-left px-3 py-2.5 rounded-lg text-base font-medium no-underline {% if page.url == item.url %}bg-white/10 text-white font-semibold{% else %}text-slate-300 hover:bg-white/5 hover:text-white{% endif %}">{{ item.title }}</a>
+    {% endfor %}
+    <div class="pt-2">
+      <a href="/about/#contact" class="btn-gradient block text-center w-full text-white text-base font-semibold px-4 py-2.5 rounded-lg no-underline">Partner With Us</a>
+    </div>
+  </div>
+</header>

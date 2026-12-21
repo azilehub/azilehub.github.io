@@ -1,0 +1,2018 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   Azilehub Academy — shared design system
+   Typography, spacing, layout, cards, articles and forms
+   ========================================================= */
+
+:root {
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-ui: "Inter", Arial, sans-serif;
+  --ink: #20252b;
+  --body: #343b43;
+  --muted: #687481;
+  --accent: #08a9ef;
+  --accent-dark: #078bc5;
+  --accent-soft: #eef9ff;
+  --line: #dce6ed;
+  --paper: #ffffff;
+  --surface: #f7fafc;
+  --content-width: 1240px;
+  --article-width: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: var(--accent-dark); text-decoration: none; }
+a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+::selection { background: #d9f1ff; }
+
+/* Global heading scale */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+h1 { font-size: clamp(2.35rem, 4.5vw, 3.35rem); margin: 0 0 22px; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); margin: 0 0 18px; }
+h3 { font-size: clamp(1.35rem, 2.2vw, 1.6rem); margin: 0 0 12px; }
+h4 { font-size: 1.2rem; margin: 0 0 10px; }
+
+p { margin: 0 0 18px; }
+ul, ol { margin: 0 0 22px; padding-left: 1.55em; }
+li { padding-left: .2em; margin: 0 0 9px; }
+strong, b { color: var(--ink); font-weight: 700; }
+
+/* Header and navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: var(--accent);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+
+.header-inner {
+  width: min(100%, 1600px);
+  min-height: 62px;
+  margin: 0 auto;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand span { font-weight: 700; }
+.brand:hover { color: #fff; text-decoration: none; }
+
+.header-inner nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.header-inner nav a {
+  display: flex;
+  align-items: center;
+  min-height: 62px;
+  padding: 0 16px;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header-inner nav a:hover,
+.header-inner nav a[aria-current="page"] {
+  color: #fff;
+  background: rgba(0, 74, 112, .16);
+  text-decoration: none;
+}
+
+/* Main page width */
+.page {
+  width: min(100% - 52px, var(--content-width));
+  min-height: 74vh;
+  margin: 0 auto;
+  padding: 0 0 76px;
+}
+
+/* Home page */
+.hero-image-container {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  border-radius: 0;
+}
+
+.home-intro {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 42px 0 30px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent-dark);
+  font-family: var(--font-ui);
+  font-size: .74rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.home-intro h1 {
+  margin: 0 0 22px;
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  line-height: 1.12;
+}
+
+.home-copy {
+  max-width: 1120px;
+  margin: 0 0 18px;
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.home-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.blue-link {
+  display: inline-block;
+  padding: 11px 22px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.blue-link:hover { background: var(--accent-dark); color: #fff; text-decoration: none; }
+.text-link { color: var(--accent-dark); font-weight: 600; }
+
+.home-section { padding: 30px 0 54px; }
+.home-section > h2 { margin: 0 0 24px; }
+
+/* Learning path cards */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.topic-card,
+.tutorial-card {
+  display: block;
+  min-width: 0;
+  padding: 25px 26px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+.topic-card:hover,
+.tutorial-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 7px 20px rgba(0, 90, 140, .08);
+  text-decoration: none;
+}
+
+.topic-card h3 {
+  margin: 0 0 12px;
+  font-size: 1.42rem;
+}
+
+.topic-card p,
+.tutorial-card p {
+  margin: 0 0 14px;
+  color: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.card-arrow {
+  color: var(--accent-dark);
+  font-family: var(--font-ui);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+/* Article, topic and tutorial pages */
+.article {
+  width: min(100%, var(--article-width));
+  margin: 0 auto;
+  padding: 48px 0 52px;
+}
+
+.article > .eyebrow { margin-bottom: 16px; }
+
+.article h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.35rem, 4.5vw, 3.25rem);
+  line-height: 1.16;
+}
+
+.lead {
+  max-width: 790px;
+  margin: 0 0 30px;
+  color: #4c5863;
+  font-size: 21px;
+  line-height: 1.65;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: .72rem;
+  line-height: 1.5;
+}
+
+.article-category {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  color: #17658a;
+  font-family: var(--font-ui);
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.article-lead { margin-bottom: 32px; }
+
+.article-body {
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.article-body > *:first-child { margin-top: 0; }
+.article-body > *:last-child { margin-bottom: 0; }
+
+.article-body p {
+  margin: 0 0 20px;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.article-body h2 {
+  margin: 42px 0 16px;
+  font-size: 1.85rem;
+  line-height: 1.25;
+}
+
+.article-body h3 {
+  margin: 30px 0 12px;
+  font-size: 1.48rem;
+  line-height: 1.3;
+}
+
+.article-body h4 {
+  margin: 24px 0 10px;
+  font-size: 1.2rem;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 24px;
+  padding-left: 1.6em;
+}
+
+.article-body li {
+  margin: 0 0 10px;
+  padding-left: .2em;
+  line-height: 1.7;
+}
+
+.article-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-body blockquote {
+  margin: 26px 0;
+  padding: 5px 0 5px 20px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.article-body pre {
+  overflow-x: auto;
+  margin: 22px 0 26px;
+  padding: 19px 21px;
+  border-radius: 4px;
+  background: #17212b;
+  color: #f2f6fa;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.article-body pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.article-body code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .86em;
+}
+
+.article-body :not(pre) > code {
+  padding: .13em .35em;
+  border-radius: 3px;
+  background: #eef2f5;
+  color: #263747;
+  overflow-wrap: anywhere;
+}
+
+.article-body table {
+  display: block;
+  width: 100%;
+  margin: 24px 0 28px;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.article-body th,
+.article-body td {
+  min-width: 110px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.article-body img { display: block; margin: 24px auto; }
+.article-body hr { margin: 34px 0; border: 0; border-top: 1px solid var(--line); }
+
+/* Topic landing pages */
+.topic-intro {
+  margin: 20px 0 34px;
+  color: #4c5863;
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.topic-intro p { margin-bottom: 18px; }
+
+.topic-list-heading { margin: 42px 0 22px; }
+.topic-list-heading h2 { margin: 0; }
+.topic-list-heading > p { color: var(--muted); }
+
+.tutorial-list { display: grid; gap: 16px; }
+.tutorial-card h2,
+.tutorial-card h3 {
+  margin: 10px 0 9px;
+  font-size: 1.35rem;
+}
+
+.tutorial-card p { margin-bottom: 10px; }
+.tutorial-card small,
+.tutorial-card-top small {
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: .7rem;
+}
+
+.tutorial-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tutorials-index .tutorial-list { margin-top: 28px; }
+.compact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.post-navigation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 42px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.crumb-separator { margin: 0 6px; color: #aab4bd; }
+
+/* Projects and feed */
+.project-entry {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-entry h2 { margin: 0 0 12px; }
+.project-entry p { margin-bottom: 14px; }
+
+.feed-list {
+  margin-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.feed-list > a {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.feed-list > a:hover { background: var(--accent-soft); text-decoration: none; }
+.feed-number { color: var(--accent-dark); font-size: 1.1rem; font-weight: 600; }
+.feed-list strong { display: block; margin-bottom: 3px; font-size: 1.3rem; }
+.feed-list small { display: block; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.feed-arrow { color: var(--accent-dark); font-size: 1.3rem; }
+
+/* About and contact */
+.page-container {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+  padding: 46px 0 60px;
+}
+
+.about-section { margin-bottom: 58px; }
+.section-subtitle {
+  margin: 0 0 12px;
+  color: var(--accent-dark);
+  font-family: var(--font-ui);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.about-title {
+  margin: 0 0 22px;
+  color: var(--ink);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+}
+
+.about-section p,
+.contact-info {
+  color: var(--body);
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.about-section p { margin-bottom: 18px; }
+.contact-section { padding-top: 38px; border-top: 1px solid var(--line); }
+.contact-title { margin: 0 0 30px; text-align: center; font-size: 1.8rem; }
+.contact-wrapper { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 34px; }
+.contact-info, .contact-form-container { flex: 1 1 300px; min-width: 0; }
+.contact-info ul { margin: 18px 0 0; padding: 0; list-style: none; }
+.contact-info li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.contact-info .icon { flex: 0 0 auto; font-size: 1.15rem; }
+.form-row { display: flex; gap: 14px; margin-bottom: 14px; }
+.form-row input { flex: 1 1 0; min-width: 0; }
+.form-row input,
+.contact-form-container textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5dc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-ui);
+}
+.contact-form-container textarea { display: block; margin-bottom: 16px; resize: vertical; }
+.form-row input:focus,
+.contact-form-container textarea:focus { outline: 2px solid #b8e8ff; border-color: var(--accent); }
+.submit-row { display: flex; justify-content: flex-end; }
+.contact-form-container button {
+  padding: 11px 34px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 .85rem var(--font-ui);
+  cursor: pointer;
+}
+.contact-form-container button:hover { background: var(--accent-dark); }
+
+/* Footer */
+.site-footer {
+  padding: 22px 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.site-footer p { margin: 3px 0; }
+.site-footer a { color: var(--accent-dark); }
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .header-inner { padding: 12px 22px; flex-wrap: wrap; gap: 10px 20px; }
+  .header-inner nav { justify-content: flex-start; }
+  .header-inner nav a { min-height: 42px; padding: 0 12px; }
+  .home-intro { padding-top: 34px; }
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-container { padding-left: 0; padding-right: 0; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 17px; line-height: 1.68; }
+  .page { width: min(100% - 36px, var(--content-width)); padding-bottom: 52px; }
+  .header-inner { align-items: flex-start; flex-direction: column; padding: 13px 18px 10px; gap: 8px; }
+  .brand { font-size: 1.15rem; }
+  .header-inner nav { width: 100%; justify-content: flex-start; }
+  .header-inner nav a { min-height: 36px; padding: 0 9px; font-size: .68rem; letter-spacing: .1em; }
+  .home-intro { padding: 28px 0 22px; }
+  .home-copy { font-size: 17px; line-height: 1.7; }
+  .home-section { padding: 24px 0 38px; }
+  .topic-grid, .compact-list { grid-template-columns: 1fr; gap: 14px; }
+  .topic-card, .tutorial-card { padding: 20px; }
+  .topic-card h3 { font-size: 1.3rem; }
+  .topic-card p, .tutorial-card p { font-size: 16px; }
+  .article { padding: 32px 0 40px; }
+  .article h1 { font-size: 2.25rem; }
+  .lead { font-size: 18px; line-height: 1.65; }
+  .article-body { font-size: 17px; line-height: 1.7; }
+  .article-body h2 { margin-top: 34px; font-size: 1.55rem; }
+  .article-body h3 { margin-top: 26px; font-size: 1.3rem; }
+  .article-body pre { padding: 15px; font-size: 13px; }
+  .page-container { padding: 32px 0 44px; }
+  .form-row { flex-direction: column; gap: 12px; }
+  .feed-list > a { grid-template-columns: 34px minmax(0, 1fr) 18px; gap: 10px; padding: 16px 2px; }
+  .feed-list strong { font-size: 1.15rem; }
+  .feed-list small { font-size: .82rem; }
+  .post-navigation { flex-direction: column; }
+}
+
+/* ==========================================
+   AZILEHUB ACADEMY - SERIF TYPOGRAPHY THEME
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
+
+/* Apply one font family throughout the website */
+html,
+body,
+button,
+input,
+textarea,
+select {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Main website logo */
+.brand {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Navigation */
+.header-inner nav a {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* Main headings */
+h1 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: clamp(2.6rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+h2 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: clamp(2rem, 3vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+h3 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h4, h5, h6 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-weight: 600;
+}
+
+/* Learning path and section labels */
+.eyebrow,
+.section-subtitle {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* Main content */
+p,
+li,
+.article-body,
+.topic-intro,
+.lead {
+    font-family: "EB Garamond", Georgia, serif;
+    line-height: 1.75;
+}
+
+/* Topic cards */
+.topic-card h3,
+.tutorial-card h2,
+.tutorial-card h3 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-weight: 600;
+}
+
+/* Article headings and content */
+.article-body h2 {
+    margin-top: 42px;
+    margin-bottom: 18px;
+}
+
+.article-body h3 {
+    margin-top: 30px;
+    margin-bottom: 14px;
+}
+
+.article-body p {
+    margin-bottom: 20px;
+}
+
+/* Metadata and category labels */
+.article-meta,
+.article-category {
+    font-family: "EB Garamond", Georgia, serif;
+}
+
+/* Footer */
+.site-footer {
+    font-family: "EB Garamond", Georgia, serif;
+}
+
+/* Mobile navigation */
+@media (max-width: 600px) {
+    .brand {
+        font-size: 1.2rem;
+    }
+
+    .header-inner nav a {
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+    }
+
+    .eyebrow,
+    .section-subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+/* ==========================================
+   FINAL FONT CONSISTENCY FIX
+   ========================================== */
+
+/* All links use the same serif typography */
+a,
+a:hover,
+a:focus,
+a:visited {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Learning path card links */
+.card-arrow,
+.topic-card a,
+.tutorial-card a,
+.text-link {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+/* Primary action links */
+.blue-link {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+/* Article links */
+.article-body a {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+    font-size: inherit;
+}
+
+/* Tutorial card content */
+.topic-card p,
+.topic-card h3,
+.topic-card .card-arrow {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+}
+
+/* Metadata and category labels */
+.article-meta,
+.article-category {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+}
+
+/* Consistent typography for buttons */
+button,
+input,
+textarea,
+select {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* ==========================================
+   CONTACT FORM - TYPOGRAPHY CONSISTENCY
+   ========================================== */
+
+/* Contact form labels and text */
+.contact-section,
+.contact-section p,
+.contact-section label,
+.contact-info,
+.contact-info li {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+}
+
+/* Name, email and other input fields */
+.contact-form-container input,
+.contact-form-container textarea,
+.contact-form-container select {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #343b43;
+}
+
+/* Placeholder text */
+.contact-form-container input::placeholder,
+.contact-form-container textarea::placeholder {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    color: #687481;
+    opacity: 1;
+}
+
+/* Submit button */
+.contact-form-container button {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+/* Contact form heading */
+.contact-title {
+    font-family: "EB Garamond", Georgia, "Times New Roman", serif !important;
+    font-weight: 600;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .contact-form-container input,
+    .contact-form-container textarea,
+    .contact-form-container input::placeholder,
+    .contact-form-container textarea::placeholder {
+        font-size: 17px;
+    }
+
+    .contact-form-container button {
+        font-size: 17px;
+    }
+}
+
+/* Targeted branding and topic icons */
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand-logo { width: 44px; height: 44px; object-fit: contain; border-radius: 7px; flex-shrink: 0; }
+.topic-card h3 { display: flex; align-items: center; gap: 12px; }
+.topic-icon { width: 42px; height: 42px; flex-shrink: 0; }
+@media (max-width: 600px) { .brand { white-space: normal; gap: 8px; } .brand-logo { width: 36px; height: 36px; } }
+
+
+/* Azilehub Academy header branding */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.site-header .brand-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+/* Mobile responsive logo */
+
+@media (max-width: 768px) {
+    .site-header .brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+
+
+/* ==========================================
+   AZILEHUB ACADEMY - HOME PAGE BRANDING
+   ========================================== */
+
+.home-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 384px);
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 24px;
+}
+
+/* Justified paragraph alignment */
+
+.home-intro-content {
+    min-width: 0;
+}
+
+.home-intro-content p {
+    text-align: justify;
+    text-justify: inter-word;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    hyphens: auto;
+}
+
+/* Home page logo */
+
+.home-intro-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-intro-logo img {
+    display: block;
+    width: 100%;
+    max-width: 384px;
+    height: auto;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: none;
+    box-shadow: none;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1024px) {
+    .home-intro-grid {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 24px;
+    }
+
+    .home-intro-logo img {
+        max-width: 260px;
+    }
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 768px) {
+    .home-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .home-intro-logo img {
+        max-width: 220px;
+    }
+
+    .home-intro-content p {
+        text-align: justify;
+        line-height: 1.7;
+    }
+}
+
+
+
+/* AZILEHUB HOME INTRO LAYOUT START */
+
+.home-intro .academy-intro {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    max-width: 100%;
+    margin: 24px 0;
+}
+
+/* Left column - paragraphs */
+
+.home-intro .academy-intro-text {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.home-intro .academy-intro-text p.home-copy {
+    text-align: justify;
+    text-justify: inter-word;
+    max-width: none;
+    width: 100%;
+    line-height: 1.8;
+    margin: 0 0 24px;
+}
+
+.home-intro .academy-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Right column - Academy logo */
+
+.home-intro .academy-intro-image {
+    flex: 0 0 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-intro .academy-intro-image img {
+    display: block;
+    width: 100%;
+    max-width: 384px;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: #ffffff;
+}
+
+/* Tablet */
+
+@media screen and (max-width: 1024px) {
+    .home-intro .academy-intro {
+        gap: 24px;
+    }
+
+    .home-intro .academy-intro-image {
+        flex: 0 0 240px;
+    }
+}
+
+/* Mobile */
+
+@media screen and (max-width: 768px) {
+    .home-intro .academy-intro {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .home-intro .academy-intro-text {
+        flex: none;
+        width: 100%;
+    }
+
+    .home-intro .academy-intro-image {
+        flex: none;
+        width: 100%;
+    }
+
+    .home-intro .academy-intro-image img {
+        max-width: 224px;
+    }
+}
+
+/* AZILEHUB HOME INTRO LAYOUT END */
+
+
+/* =========================================================
+   Enterprise Azilehub Academy — Redesign Overrides & Modules
+   ========================================================= */
+:root {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --navy-950: #070d19;
+  --navy-900: #0b1220;
+  --navy-800: #132038;
+  --ink: #0f172a;
+  --body: #334155;
+  --muted: #64748b;
+  --accent: #0ea5e9;
+  --accent-dark: #0284c7;
+  --indigo: #4f46e5;
+  --line: #e2e8f0;
+  --paper: #ffffff;
+  --surface: #f8fafc;
+  --content-width: 1240px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--body);
+  background: var(--paper);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+code, pre {
+  font-family: var(--font-mono);
+}
+
+/* Enterprise Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 18, 32, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0;
+}
+
+.header-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+}
+
+.brand-logo {
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.site-nav a {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: #ffffff;
+}
+
+.site-nav a.nav-cta {
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.site-nav a.nav-cta:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #ffffff;
+  margin: 4px 0;
+}
+
+/* Home & Enterprise Hero */
+body.is-home .page {
+  max-width: 100%;
+  padding: 0;
+}
+
+.enterprise-hero,
+.enterprise-subhero {
+  background: radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.18), transparent 45%),
+              radial-gradient(circle at 15% 85%, rgba(79, 70, 229, 0.22), transparent 45%),
+              linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+  color: #e2e8f0;
+  padding: 76px 24px 84px;
+}
+
+.enterprise-subhero {
+  padding: 64px 24px;
+  margin-bottom: 40px;
+}
+
+.hero-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.enterprise-hero h1,
+.enterprise-subhero h1 {
+  color: #ffffff;
+  font-size: clamp(2.25rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  margin: 0 0 20px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.25);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.metric strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.metric span {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* Bridge Card */
+.bridge-card {
+  background: rgba(19, 32, 56, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.bridge-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bridge-card-header img {
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 3px;
+}
+
+.bridge-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #38bdf8;
+  letter-spacing: 0.08em;
+}
+
+.bridge-card-header h3 {
+  color: #ffffff;
+  margin: 2px 0 0;
+  font-size: 1.2rem;
+}
+
+.bridge-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bridge-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(14, 165, 233, 0.14);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.bridge-step strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+
+.bridge-step p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* Sections */
+.section-container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.pillars-section {
+  background: var(--surface);
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-header-center {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 44px;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pillar-card,
+.enterprise-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: #bae6fd;
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.1);
+}
+
+.pillar-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-dark);
+  background: #e0f2fe;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.card-link {
+  font-weight: 600;
+  color: var(--accent-dark);
+  font-size: 0.92rem;
+}
+
+.home-section {
+  padding: 72px 0;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cert-banner-section {
+  padding: 0 0 80px;
+}
+
+.cert-banner {
+  background: linear-gradient(135deg, var(--navy-900), #1e1b4b);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 40px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.cert-banner h2 {
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.cert-banner p {
+  color: #cbd5e1;
+  margin: 0;
+  max-width: 640px;
+}
+
+.enterprise-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.enterprise-content {
+  padding-bottom: 72px;
+}
+
+/* Enterprise Footer */
+.site-footer {
+  background: var(--navy-950);
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 56px 24px 28px;
+  margin-top: 48px;
+  text-align: left;
+}
+
+body.is-home .site-footer {
+  margin-top: 0;
+}
+
+.footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.footer-logo-row img {
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.footer-logo-row strong {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 340px;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 0.9rem;
+  margin: 0 0 14px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col li {
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.footer-col a {
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.footer-col a:hover {
+  color: #38bdf8;
+}
+
+.footer-bottom {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .hero-inner,
+  .pillars-grid,
+  .enterprise-grid,
+  .projects-grid,
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+  .cert-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--navy-900);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .site-nav.is-open {
+    display: flex;
+  }
+}
+
+
+/* =========================================================
+   Typography Update — EB Garamond, Georgia, serif
+   ========================================================= */
+:root {
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-ui: "EB Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, li, a, button, input, textarea, select,
+.brand-name,
+.site-nav a,
+.btn-primary,
+.btn-secondary,
+.metric strong,
+.metric span,
+.bridge-step strong,
+.bridge-step p,
+.pillar-card,
+.enterprise-card,
+.topic-card,
+.tutorial-card,
+.site-footer,
+.footer-col a {
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+body {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.site-nav a {
+  font-size: 1.05rem;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-lead {
+  font-size: 1.22rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  font-size: 1.05rem;
+}
+
+code, pre, pre code {
+  font-family: var(--font-mono);
+}
+
+
+/* =========================================================
+   Single-Line Enterprise Header & Icon Polish
+   ========================================================= */
+.site-header .header-inner {
+  max-width: 1320px;
+  min-height: 68px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 20px;
+}
+
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header .brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  padding: 2px;
+  background: #ffffff;
+}
+
+.site-header .brand-name {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.site-header nav.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 18px;
+}
+
+.site-header nav.site-nav a {
+  min-height: auto;
+  padding: 6px 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+
+.site-header nav.site-nav a.nav-cta {
+  padding: 9px 16px;
+  margin-left: 6px;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.topic-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topic-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+@media (max-width: 1120px) {
+  .site-header nav.site-nav {
+    gap: 10px;
+  }
+  .site-header nav.site-nav a {
+    font-size: 0.88rem;
+    padding: 6px 5px;
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (max-width: 960px) {
+  .site-header nav.site-nav {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .site-header nav.site-nav.is-open {
+    display: flex;
+  }
+}
+
+
+/* =========================================================
+   Uniform EB Garamond Font for All Badges, Pills & Tags
+   ========================================================= */
+.pillar-tag,
+.hero-pill,
+.brand-badge,
+.bridge-kicker,
+.step-num,
+.eyebrow,
+.section-subtitle,
+.article-category,
+.article-meta {
+  font-family: "EB Garamond", Georgia, serif !important;
+  letter-spacing: 0.08em;
+}
+
+.pillar-tag {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero-pill {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.brand-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.bridge-kicker,
+.step-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   Enterprise Azilehub Academy v5 — Integrated Tailwind Support
+   ========================================================= */
+.hero-bg {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.2), transparent 44%),
+    radial-gradient(circle at 14% 84%, rgba(79, 70, 229, 0.24), transparent 46%),
+    linear-gradient(180deg, #0b1220 0%, #070d19 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
+}
+
+.glass-header {
+  background: rgba(11, 18, 32, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Preserve crisp EB Garamond across all UI elements, JetBrains Mono for code */
+body, h1, h2, h3, h4, h5, h6, p, a, li, button, input, textarea, select, span {
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+pre, code, pre *, code * {
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+}
+
+/* =========================================================
+   Enterprise Azilehub Academy v8 — 100% Zoom Viewport Fit
+   (Matches 90% zoom of v7 at native 100% browser zoom)
+   ========================================================= */
+:root {
+  --article-width: 1180px;
+}
+
+html {
+  font-size: 16.2px;
+}
+
+body {
+  font-size: 1.1rem;
+  line-height: 1.68;
+}
+
+.article {
+  width: min(100%, var(--article-width));
+}
+
+.lead {
+  max-width: 100%;
+}
+
+.article-body,
+.topic-intro,
+.lead,
+.home-copy,
+.about-section p,
+.contact-info {
+  font-size: 1.12rem;
+  line-height: 1.72;
+}
+
+.article-body pre {
+  font-size: 0.9rem;
+}
+
+/* Keep single-line desktop header crisp at 100% zoom */
+header nav a {
+  font-size: 1.02rem !important;
+}
+
+@media (max-width: 1180px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+
+/* =========================================================
+   Enterprise Azilehub Academy v9 — Crisp Black Text
+   ========================================================= */
+:root {
+  --ink: #000000;
+  --body: #000000;
+}
+
+body {
+  color: #000000;
+}
+
+/* All tutorial, topic, article, list, and table text in pure black */
+.article,
+.article h1,
+.article h2,
+.article h3,
+.article h4,
+.article p,
+.article li,
+.article td,
+.article th,
+.article-body,
+.article-body p,
+.article-body li,
+.article-body td,
+.article-body th,
+.article-body blockquote,
+.lead,
+.topic-intro,
+.topic-intro p,
+.topic-list-heading p,
+.topic-card p,
+.tutorial-card p,
+.home-copy,
+.about-section p,
+.contact-info {
+  color: #000000 !important;
+}
+
+/* Darken Tailwind slate-600/slate-700 body copy on light cards (Projects, Learning Paths, About) */
+.bg-white .text-slate-600,
+.bg-white .text-slate-700,
+.bg-slate-50 .text-slate-600,
+.bg-slate-50 .text-slate-700 {
+  color: #000000 !important;
+}

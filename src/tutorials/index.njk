@@ -1,0 +1,98 @@
+---
+layout: layouts/base.njk
+title: Learning Paths
+description: Search and filter across 17+ hands-on engineering learning paths in AI infrastructure, MLOps, HPC, Cloud, and DevOps.
+permalink: /tutorials/index.html
+---
+<section class="hero-bg text-slate-200 py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">ENTERPRISE CURRICULUM CATALOG</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-3">17+ Hands-On Engineering Learning Paths</h1>
+    <p class="text-slate-300 text-lg max-w-2xl m-0">Search and filter across our complete library of AI infrastructure, MLOps, HPC, Cloud, and DevOps tracks.</p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <!-- Search & Category Filter -->
+  <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center mb-8">
+    <div class="relative flex-1 max-w-md">
+      <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <input id="trackSearch" type="text" oninput="renderAllTracks()" placeholder="Search tracks (e.g., Slurm, vLLM, Terraform, Kubernetes)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+    </div>
+    <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+  </div>
+
+  <div id="allTracksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</section>
+
+<script>
+const tracksData = [
+  { url: '/tutorials/ai-gpu/', title: 'AI & GPU Infrastructure', category: 'AI & HPC', color: '#6d28d9', icon: '/assets/images/topics/nvidia-ecosystem.svg', desc: 'GPU drivers, CUDA runtime, vLLM LLM serving, and DCGM observability for production AI workloads.' },
+  { url: '/tutorials/mlops/', title: 'MLOps', category: 'AI & HPC', color: '#0d9488', icon: '/assets/images/topics/mlops.svg', desc: 'Reproducible ML pipelines, MLflow experiment tracking, model registries, and automated promotion gates.' },
+  { url: '/tutorials/hpc/', title: 'HPC Clusters', category: 'AI & HPC', color: '#0369a1', icon: '/assets/images/topics/hpc.svg', desc: 'Slurm & PBS Pro workload managers, MUNGE auth, MariaDB accounting, GPU GRES, and MPI benchmarking.' },
+  { url: '/tutorials/kubernetes/', title: 'Kubernetes', category: 'Cloud-Native', color: '#2563eb', icon: '/assets/images/topics/kubernetes.svg', desc: 'Pods, Deployments, rolling updates, Services, GPU Operator, and production cluster troubleshooting.' },
+  { url: '/tutorials/devops/', title: 'DevOps & CI/CD', category: 'Cloud-Native', color: '#0284c7', icon: '/assets/images/topics/devops.svg', desc: 'Git branching workflows, automated validation pipelines, container builds, and artifact publishing.' },
+  { url: '/tutorials/iac/', title: 'Infrastructure as Code', category: 'Cloud-Native', color: '#4f46e5', icon: '/assets/images/topics/iac.svg', desc: 'Declarative provisioning with Terraform, OpenTofu, and Ansible playbooks across dev, test, and prod.' },
+  { url: '/tutorials/cloud/', title: 'Multi-Cloud', category: 'Cloud-Native', color: '#0ea5e9', icon: '/assets/images/topics/cloud.svg', desc: 'Core networking, IAM, compute, and managed Kubernetes across AWS, Microsoft Azure, GCP, and OCI.' },
+  { url: '/tutorials/monitoring/', title: 'Observability', category: 'Operations', color: '#ea580c', icon: '/assets/images/topics/monitoring.svg', desc: 'Prometheus PromQL queries, actionable Alertmanager rules, Grafana dashboards, and incident triage.' },
+  { url: '/tutorials/linux/', title: 'Linux Systems', category: 'Foundations', color: '#1e293b', icon: '/assets/images/topics/linux.svg', desc: 'Rocky Linux 9 administration, systemd services, journalctl logs, permissions, and SELinux triage.' },
+  { url: '/tutorials/python-scripting/', title: 'Python Automation', category: 'Foundations', color: '#2563eb', icon: '/assets/images/topics/python-scripting.svg', desc: '11-module Python for DevOps course: psutil, subprocess, boto3, Kubernetes client, FastAPI, and CLI capstone.' },
+  { url: '/tutorials/docker/', title: 'Docker & Containers', category: 'Cloud-Native', color: '#0284c7', icon: '/assets/images/topics/docker.svg', desc: 'Multi-stage Dockerfiles, image security scanning, non-root runtimes, and NVIDIA Container Toolkit.' },
+  { url: '/tutorials/nvidia-ecosystem/', title: 'NVIDIA Ecosystem', category: 'AI & HPC', color: '#65a30d', icon: '/assets/images/topics/nvidia-ecosystem.svg', desc: 'CUDA, TensorRT, Triton Inference Server, NIM, RAPIDS, DGX/HGX, NVLink, BlueField DPUs, and MIG.' },
+  { url: '/tutorials/ai-ml/', title: 'AI & Machine Learning', category: 'AI & HPC', color: '#7c3aed', icon: '/assets/images/topics/ai-ml.svg', desc: 'Core ML/DL concepts, transformer self-attention, precision formats (FP8/BF16/INT8), and training vs inference.' },
+  { url: '/tutorials/git/', title: 'Git & Version Control', category: 'Foundations', color: '#dc2626', icon: '/assets/images/topics/git.svg', desc: 'Clean commit hygiene, pull request reviews, rebasing, and protecting secrets with .gitignore.' },
+  { url: '/tutorials/shell-scripting/', title: 'Shell Scripting', category: 'Foundations', color: '#16a34a', icon: '/assets/images/topics/shell-scripting.svg', desc: 'Bash automation, pipelines, cron scheduling, log parsing, and safe operational scripts.' },
+  { url: '/tutorials/cloud/aws/', title: 'AWS Cloud Track', category: 'Cloud-Native', color: '#d97706', icon: '/assets/images/topics/aws.svg', desc: 'EC2, VPC, S3, IAM least privilege, EKS clusters, and Terraform AWS provider blueprints.' },
+  { url: '/tutorials/cloud/azure/', title: 'Azure, GCP & OCI HPC', category: 'Cloud-Native', color: '#0284c7', icon: '/assets/images/topics/azure.svg', desc: 'Azure CycleCloud & Managed Lustre, GKE & Vertex AI, and OCI VCN/OKE enterprise deployments.' }
+];
+
+let activeCategory = 'All';
+const categories = ['All', 'AI & HPC', 'Cloud-Native', 'Foundations', 'Operations'];
+
+function renderCategoryFilters() {
+  const container = document.getElementById('categoryFilters');
+  container.innerHTML = categories.map(cat => `
+    <button type="button" onclick="setCategory('${cat}')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${activeCategory === cat ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+      ${cat}
+    </button>
+  `).join('');
+}
+
+function setCategory(cat) {
+  activeCategory = cat;
+  renderCategoryFilters();
+  renderAllTracks();
+}
+
+function renderAllTracks() {
+  const query = (document.getElementById('trackSearch').value || '').toLowerCase();
+  const filtered = tracksData.filter(t => {
+    const matchCat = activeCategory === 'All' || t.category === activeCategory;
+    const matchQuery = t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query) || t.category.toLowerCase().includes(query);
+    return matchCat && matchQuery;
+  });
+  const container = document.getElementById('allTracksGrid');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-lg">No learning paths match "${query}". Try searching for Kubernetes, Slurm, or MLOps.</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(track => `
+    <a href="${track.url}" class="group bg-white border border-slate-200 border-t-[3px] rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col no-underline" style="border-top-color: ${track.color}">
+      <div class="flex items-center gap-3.5 mb-3">
+        <img src="${track.icon}" alt="" class="w-11 h-11 rounded-xl shrink-0" />
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">${track.category}</span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors leading-tight m-0">${track.title}</h3>
+        </div>
+      </div>
+      <p class="text-base text-slate-600 leading-relaxed mb-4 flex-1">${track.desc}</p>
+      <span class="text-sm font-semibold text-sky-600 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Explore Track →</span>
+    </a>
+  `).join('');
+}
+
+renderCategoryFilters();
+renderAllTracks();
+</script>
